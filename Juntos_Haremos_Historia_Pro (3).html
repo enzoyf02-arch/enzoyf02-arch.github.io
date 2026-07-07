@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUNTOS HAREMOS HISTORIA - PROMO 5TO</title>
+<style>
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f7fb;color:#333}
+header{background:linear-gradient(135deg,#c8102e,#003da5);color:#fff;padding:25px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+.logo{font-size:34px;font-weight:bold;letter-spacing:1px}
+.container{max-width:1200px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:15px;padding:25px;margin:15px 0;box-shadow:0 4px 12px rgba(0,0,0,.08);border:1px solid #e1e8ed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box;font-size:15px}
+
+.btn-principal{background:#003da5;color:white;border:none;font-weight:bold;cursor:pointer;transition:all 0.2s;box-shadow:0 3px 6px rgba(0,61,165,.2)}
+.btn-principal:hover{background:#002566;transform:translateY(-1px)}
+.btn-principal:disabled{background:#ccc;box-shadow:none;cursor:not-allowed}
+
+.btn-whatsapp{background:#25d366;color:white;border:none;font-weight:bold;cursor:pointer;transition:all 0.2s;box-shadow:0 3px 6px rgba(37,211,102,.2);text-decoration:none;display:block;text-align:center;line-height:20px}
+.btn-whatsapp:hover{background:#20ba5a;transform:translateY(-1px)}
+
+.rank li{padding:10px;border-bottom:1px dashed #eee;font-size:16px}
+.stats{display:flex;gap:15px;flex-wrap:wrap;margin-top:10px}
+.stat{flex:1;background:#f8f9fa;padding:15px;border-radius:10px;text-align:center;border-top:4px solid #003da5}
+
+.pass-container{position:relative;display:flex;align-items:center;width:100%;margin:8px 0}
+.pass-container input{margin:0;padding-right:45px}
+.btn-eye{position:absolute;right:12px;background:none!important;color:#666;width:auto!important;padding:5px!important;margin:0!important;border:none!important;cursor:pointer;font-size:18px;z-index:10}
+
+.user-badge{background:linear-gradient(90deg,#eef6ff,#fff);padding:15px;border-radius:10px;margin-bottom:15px;border-left:6px solid #003da5;display:none;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.badge-premium{background:#fff9e6;border-left-color:#ffb300}
+label{font-size:14px;color:#555;font-weight:bold;display:block;margin-top:8px}
+
+.preview-img {max-width:100%;max-height:150px;margin-top:10px;border-radius:10px;display:none;border:2px dashed #003da5}
+
+.info-table {width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.info-table th, .info-table td {border:1px solid #e1e8ed;padding:10px;text-align:center}
+.info-table th {background:#f8f9fa;color:#003da5}
+
+.store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:15px}
+.product-card{border:1px solid #e1e8ed;border-radius:10px;padding:15px;text-align:center;background:#fff;transition:transform 0.2s}
+.product-card:hover{transform:scale(1.02)}
+.tag-premium{background:#fff3cd;color:#856404;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;display:inline-block;margin-bottom:5px}
+.tag-standard{background:#d4edda;color:#155724;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:20px;display:inline-block;margin-bottom:5px}
+.price-tag{color:#003da5;font-weight:bold;font-size:15px;margin:5px 0;background:#f0f4f8;padding:4px;border-radius:5px}
+
+.print-box{background:#f8f9fa;border-radius:10px;padding:15px;margin-top:15px;border-left:4px solid #c8102e}
+.yape-box {background:#742273;color:white;padding:25px 20px;border-radius:12px;margin-top:15px;text-align:center}
+.yape-number {font-size:32px;font-weight:bold;color:#fff;letter-spacing:1px;margin:10px 0;background:rgba(255,255,255,0.15);padding:8px;border-radius:8px;display:inline-block;}
+
+.admin-panel {display:none; background:#fff3cd; border:2px dashed #ffb300; border-radius:15px; padding:20px; margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">♻ JUNTOS HAREMOS HISTORIA</div>
+<p>Reporta en Casa • Canjea Útiles Escolares • Promoción 5° de Secundaria</p>
+</header>
+
+<div class="container">
+
+<div id="userBadge" class="user-badge"></div>
+
+<!-- CUADRO DINÁMICO DE PROPAGANDA YAPE -->
+<div id="upgradePremiumCard" class="card yape-box" style="display:none; background: linear-gradient(135deg, #742273, #9c369a); text-align: left;">
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <div>
+            <h2 style="margin: 0 0 10px 0; color: #fff;">👑 ¡Pásate a Premium VIP ahora mismo!</h2>
+            <p style="margin: 0 0 15px 0; font-size: 15px; max-width: 700px; color: #fdf0ff;">
+                Multiplica tus puntos x2 por cada botella que dejes y desbloquea impresiones ilimitadas junto a los mejores útiles de la tienda.
+            </p>
+            <p style="margin: 5px 0; font-size: 14px; font-weight: bold; color: #fff;">
+                Yapea S/. 7.00 al número del comité y envía la captura desde tu WhatsApp personal con tu nombre completo y aula de Quinto:
+            </p>
+            <div class="yape-number" style="margin: 10px 0; display: block; width: fit-content;">978 051 496</div>
+            <p style="margin: 0; font-size: 13px; opacity: 0.9;">Titular: Viviana Falcón Tang</p>
+        </div>
+        <div style="min-width: 250px; margin-top: 15px;">
+            <button class="btn-whatsapp" onclick="enviarVoucherWhatsAppIniciado()" style="background: #25d366; padding: 15px; font-size: 16px;">
+                💬 Enviar mi Voucher por WhatsApp
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- TABLA DE EQUIVALENCIAS -->
+<div class="card" style="border-left: 6px solid #28a745;">
+    <h2>📊 Equivalencias: ¿Cuánto vale tu reciclaje?</h2>
+    <table class="info-table">
+        <thead>
+            <tr>
+                <th>Tipo de Alumno</th>
+                <th>Valor de 1 Botella</th>
+                <th>Kit Lapiceros (150 pts)</th>
+                <th>Juego de Reglas (150 pts)</th>
+                <th>Kit Diario (200 pts)</th>
+                <th>Cuaderno VIP (500 pts)</th>
+                <th>Colores VIP (800 pts)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="font-weight:bold; color:#555;">Estándar (Gratis)</td>
+                <td style="color:#28a745; font-weight:bold;">10 Puntos</td>
+                <td>15 botellas</td>
+                <td>15 botellas</td>
+                <td>20 botellas</td>
+                <td style="color:#999;">No permitido</td>
+                <td style="color:#999;">No permitido</td>
+            </tr>
+            <tr style="background:#fffdf0;">
+                <td style="font-weight:bold; color:#ffb300;">👑 Premium VIP</td>
+                <td style="color:#28a745; font-weight:bold;">20 Puntos</td>
+                <td><strong>8 botellas</strong></td>
+                <td><strong>8 botellas</strong></td>
+                <td><strong>10 botellas</strong></td>
+                <td><strong>25 botellas</strong></td>
+                <td><strong>40 botellas</strong></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="grid">
+    <!-- INICIAR SESIÓN -->
+    <div class="card" id="sessionCard">
+        <h2>🔐 Iniciar Sesión</h2>
+        <input type="email" id="loginCorreo" placeholder="Correo electrónico">
+        <div class="pass-container">
+            <input type="password" id="loginPassword" placeholder="Contraseña">
+            <button type="button" class="btn-eye" id="eyeLogin" onclick="togglePassword('loginPassword', 'eyeLogin')">👁️</button>
+        </div>
+        <button class="btn-principal" onclick="iniciarSesion()">Ingresar al Panel</button>
+    </div>
+
+    <!-- REGISTRO -->
+    <div class="card">
+        <h2>📝 Registro de Estudiante</h2>
+        <input type="text" id="regNombre" placeholder="Nombre completo del Alumno">
+        
+        <label for="regAula">Sección (5° Año):</label>
+        <select id="regAula">
+            <option value="5° SÓCRATES">5° Sócrates</option>
+            <option value="5° TALES DE MILETO">5° Tales de Mileto</option>
+            <option value="5° TOMÁS DE AQUINO">5° Tomás de Aquino</option>
+            <option value="5° FRIEDRICH NIETZSCHE">5° Friedrich Nietzsche</option>
+            <option value="5° NICOLÁS COPÉRNICO">5° Nicolás Copérnico</option>
+            <option value="5° ARISTÓTELES">5° Aristóteles</option>
+        </select>
+
+        <label for="regPlan">Plan de Suscripción Inicial:</label>
+        <select id="regPlan" onchange="evaluarPlanRegistro()">
+            <option value="ESTANDAR">Estándar (Gratis)</option>
+            <option value="PREMIUM">Premium (S/. 7.00 - Beneficios VIP 👑)</option>
+        </select>
+
+        <div id="yapePaymentBlock" class="yape-box" style="display:none;">
+            <h3>📱 Pásate a Premium por Yape</h3>
+            <div class="yape-number">978 051 496</div>
+            <p style="font-size:14px; margin:0;">Titular: <strong>Viviana Falcón Tang</strong></p>
+        </div>
+
+        <input type="email" id="regCorreo" placeholder="Correo electrónico">
+        <div class="pass-container">
+            <input type="password" id="regPassword" placeholder="Contraseña">
+            <button type="button" class="btn-eye" id="eyeReg" onclick="togglePassword('regPassword', 'eyeReg')">👁️</button>
+        </div>
+        <button class="btn-principal" onclick="registrarEstudiante()">Crear Cuenta</button>
+    </div>
+</div>
+
+<!-- REPORTAR RECICLAJE (AHORA SEGURO CON VERIFICACIÓN) -->
+<div class="card">
+    <h2>📸 Reportar Reciclaje desde Casa (Evidencia Mandada a WhatsApp)</h2>
+    <p style="font-size:13px; color:#666; margin:0 0 10px 0;">⚠️ **Nota de seguridad:** Tus puntos se guardarán como "Pendientes" hasta que el comité revise la foto real en su WhatsApp y te apruebe desde su celular.</p>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap:10px;">
+        <div>
+            <label>Cantidad de botellas declaradas:</label>
+            <input type="number" id="recycleQty" placeholder="Ej: 12" min="1" disabled>
+        </div>
+        <div>
+            <label>Tipo de plástico:</label>
+            <select id="recycleType" disabled>
+                <option value="PET">PET (Agua, Gaseosas)</option>
+                <option value="PEAD">PEAD (Envases duros)</option>
+            </select>
+        </div>
+    </div>
+
+    <label for="recycleFile">Capturar Evidencia (Foto Real):</label>
+    <input type="file" id="recycleFile" accept="image/*" onchange="previewEvidencia(event)" disabled>
+    <img id="imgPreview" class="preview-img" alt="Evidencia cargada">
+
+    <button id="btnRecycle" class="btn-principal" onclick="solicitarAprobacionReciclaje()" style="margin-top:15px; background:#25d366;" disabled>💬 Enviar Evidencia al WhatsApp del Comité</button>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h2>⭐ Mis Estadísticas</h2>
+        <div class="stats">
+            <div class="stat"><h3 id="userPoints">0</h3><p>Puntos Eco</p></div>
+            <div class="stat"><h3 id="userBottles">0</h3><p>Total Botellas</p></div>
+        </div>
+        <p style="margin-top:15px; font-size:14px; color:#555;">Membresía actual: <strong id="userPlanText">Ninguna</strong></p>
+    </div>
+
+    <!-- IMPRESIONES -->
+    <div class="card">
+        <h2>🖨️ Centro de Impresiones de la Promoción</h2>
+        <div id="printStatusBox" class="print-box">Inicia sesión para revisar tus beneficios.</div>
+        <div id="uploadPrintSection" style="display:none; margin-top:15px;">
+            <label for="printPages">Número de hojas del documento (Mínimo 3):</label>
+            <input type="number" id="printPages" value="3" min="3">
+            <button class="btn-whatsapp" onclick="solicitarImpresionWhatsApp()">💬 Enviar Archivo al WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<!-- TIENDA DE CANJE (AHORA SEGURO CON NOTIFICACIÓN DE MENSAJE) -->
+<div class="card">
+    <h2>🎁 Tienda de Canje Ecológica (Útiles Escolares)</h2>
+    <div class="store-grid">
+        <div class="product-card">
+            <span class="tag-standard">Estándar / Premium</span>
+            <h3>Kit Lapiceros</h3>
+            <div class="price-tag">150 Puntos</div>
+            <button class="btn-principal" style="padding:8px;" onclick="canjearProducto('Kit Lapiceros', 150, 'ESTANDAR')">Canjear Útil</button>
+        </div>
+        <div class="product-card">
+            <span class="tag-standard">Estándar / Premium</span>
+            <h3>Juego de Reglas</h3>
+            <div class="price-tag" style="color:#28a745;">150 Puntos</div>
+            <button class="btn-principal" style="padding:8px; background:#28a745;" onclick="canjearProducto('Juego de Reglas', 150, 'ESTANDAR')">Canjear Útil</button>
+        </div>
+        <div class="product-card">
+            <span class="tag-standard">Estándar / Premium</span>
+            <h3>Kit Diario Escolar</h3>
+            <div class="price-tag">200 Puntos</div>
+            <button class="btn-principal" style="padding:8px;" onclick="canjearProducto('Kit Diario Escolar', 200, 'ESTANDAR')">Canjear Útil</button>
+        </div>
+        <div class="product-card" style="border: 1px solid #ffb300; background:#fffdf7;">
+            <span class="tag-premium">👑 Exclusivo Premium</span>
+            <h3>Cuaderno Normal</h3>
+            <div class="price-tag" style="color:#b58105;">500 Puntos</div>
+            <button class="btn-principal" style="padding:8px; background:#ffb300; color:#333;" onclick="canjearProducto('Cuaderno Normal', 500, 'PREMIUM')">Canjear VIP</button>
+        </div>
+        <div class="product-card" style="border: 1px solid #ffb300; background:#fffdf7;">
+            <span class="tag-premium">👑 Exclusivo Premium</span>
+            <h3>Caja de Colores</h3>
+            <div class="price-tag" style="color:#b58105;">800 Puntos</div>
+            <button class="btn-principal" style="padding:8px; background:#ffb300; color:#333;" onclick="canjearProducto('Caja de Colores', 800, 'PREMIUM')">Canjear VIP</button>
+        </div>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h2>🏆 Ranking de Secciones (5° Año)</h2>
+        <ol class="rank" id="rankingAulas"><li style="color:#777;">Ninguna sección ha acumulado puntos todavía</li></ol>
+    </div>
+    <div class="card">
+        <h2>🥇 Alumnos Destacados</h2>
+        <ol class="rank" id="rankingEstudiantes"><li style="color:#777;">Sin registros aprobados aún.</li></ol>
+    </div>
+</div>
+
+<!-- PANEL SECRETO ADMINISTRADOR -->
+<div style="text-align:center; margin-top:30px;">
+    <button onclick="abrirPanelAdmin()" style="width:auto; background:none; border:none; color:#aaa; font-size:12px; cursor:pointer;">⚙️ Panel de Control del Comité</button>
+</div>
+
+<div id="adminPanel" class="admin-panel card">
+    <h2 style="color:#856404; margin-top:0;">📋 Gestión y Aprobación General del Comité</h2>
+    <p style="font-size:13px; color:#666;">Usa los botones para aprobar membresías o sumar botellas reales tras validar las fotos en tu WhatsApp.</p>
+    <table class="info-table" style="background:#fff;">
+        <thead>
+            <tr>
+                <th>Alumno</th>
+                <th>Aula</th>
+                <th>Plan</th>
+                <th>Puntos / Botellas</th>
+                <th>Acciones de Control</th>
+            </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+    </table>
+    <button class="btn-principal" style="background:#666; margin-top:15px; width:auto; padding:8px 15px;" onclick="cerrarPanelAdmin()">Cerrar Panel de Control</button>
+</div>
+
+</div>
+
+<script>
+let usuarios = JSON.parse(localStorage.getItem('jhh_final_usuarios')) || [];
+let logueadoIndex = sessionStorage.getItem('jhh_final_logIndex') !== null ? parseInt(sessionStorage.getItem('jhh_final_logIndex')) : null;
+let fotoCargadaBase64 = "";
+const numeroComite = "51978051496";
+
+actualizarPaneles();
+
+function togglePassword(inputId, eyeId) {
+    const input = document.getElementById(inputId);
+    const eyeBtn = document.getElementById(eyeId);
+    input.type = (input.type === "password") ? "text" : "password";
+    eyeBtn.innerText = (input.type === "password") ? "👁️" : "🙈";
+}
+
+function evaluarPlanRegistro() {
+    const plan = document.getElementById('regPlan').value;
+    document.getElementById('yapePaymentBlock').style.display = (plan === "PREMIUM") ? "block" : "none";
+}
+
+function registrarEstudiante() {
+    const nombre = document.getElementById('regNombre').value.trim();
+    const aula = document.getElementById('regAula').value;
+    const plan = document.getElementById('regPlan').value;
+    const correo = document.getElementById('regCorreo').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value.trim();
+
+    if (!nombre || !correo || !password) {
+        alert("⚠️ Completa todos los campos.");
+        return;
+    }
+    if (usuarios.find(u => u.correo === correo)) {
+        alert("❌ Este correo ya existe.");
+        return;
+    }
+
+    const planFinal = (plan === "PREMIUM") ? "PREMIUM_PENDIENTE" : "ESTANDAR";
+
+    usuarios.push({
+        nombre: nombre,
+        aula: aula,
+        plan: planFinal,
+        correo: correo,
+        password: password,
+        botellas: 0,
+        puntos: 0,
+        impresionesUsadas: 0
+    });
+
+    localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+    
+    if(planFinal === "PREMIUM_PENDIENTE") {
+        alert("🎉 ¡Cuenta Creada! Te redirigiremos a WhatsApp para enviar tu captura de Yape.");
+        const textoMensaje = encodeURIComponent(`¡Hola Comité! Me registré en la web y quiero activar mi cuenta Premium VIP 👑.\nAlumno: ${nombre}\nAula: ${aula}\nAdjunto captura de Yape.`);
+        window.open(`https://api.whatsapp.com/send?phone=${numeroComite}&text=${textoMensaje}`, '_blank');
+    } else {
+        alert("✅ ¡Cuenta Estándar creada con éxito!");
+    }
+    
+    document.getElementById('regNombre').value = '';
+    document.getElementById('regCorreo').value = '';
+    document.getElementById('regPassword').value = '';
+    actualizarPaneles();
+}
+
+function iniciarSesion() {
+    const correo = document.getElementById('loginCorreo').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value.trim();
+    const index = usuarios.findIndex(u => u.correo === correo && u.password === password);
+
+    if (index !== -1) {
+        logueadoIndex = index;
+        sessionStorage.setItem('jhh_final_logIndex', logueadoIndex);
+        alert(`🎉 ¡Bienvenido, ${usuarios[logueadoIndex].nombre}!`);
+        actualizarPaneles();
+    } else {
+        alert("❌ Correo o contraseña incorrectos.");
+    }
+}
+
+function cerrarSesion() {
+    logueadoIndex = null;
+    sessionStorage.removeItem('jhh_final_logIndex');
+    actualizarPaneles();
+}
+
+function previewEvidencia(event) {
+    if (event.target.files[0]) {
+        document.getElementById('imgPreview').src = URL.createObjectURL(event.target.files[0]);
+        document.getElementById('imgPreview').style.display = "block";
+        fotoCargadaBase64 = "FOTO_OK";
+    }
+}
+
+// NUEVO SISTEMA ANTIFRAUDE POR WHATSAPP
+function solicitarAprobacionReciclaje() {
+    const cantidad = parseInt(document.getElementById('recycleQty').value);
+    if (isNaN(cantidad) || cantidad <= 0) {
+        alert("⚠️ Ingresa una cantidad válida de botellas.");
+        return;
+    }
+    if (!fotoCargadaBase64) {
+        alert("📸 Carga la foto testigo de la evidencia.");
+        return;
+    }
+
+    const usuario = usuarios[logueadoIndex];
+    const puntosAProbar = cantidad * (usuario.plan === "PREMIUM" ? 20 : 10);
+
+    alert("📩 Abriendo WhatsApp... Recuerda adjuntar la foto que tomaste para que el comité verifique que es real.");
+    
+    const textoMensaje = encodeURIComponent(
+        `♻️ **NUEVO REPORTE DE RECICLAJE** ♻️\n` +
+        `Alumno: ${usuario.nombre}\n` +
+        `Aula: ${usuario.aula}\n` +
+        `Cantidad Declarada: ${cantidad} botellas.\n` +
+        `Puntos por añadir: ${puntosAProbar} pts.\n` +
+        `*(Adjunto abajo la foto real de las botellas para su aprobación)*`
+    );
+    
+    window.open(`https://api.whatsapp.com/send?phone=${numeroComite}&text=${textoMensaje}`, '_blank');
+}
+
+// NUEVO SISTEMA DE CANJES SEGUROS
+function canjearProducto(nombreProducto, costo, restriccion) {
+    if (logueadoIndex === null) {
+        alert("🔐 Inicia sesión primero para realizar canjes.");
+        return;
+    }
+    const usuario = usuarios[logueadoIndex];
+    if (restriccion === "PREMIUM" && usuario.plan !== "PREMIUM") {
+        alert("👑 Este artículo es exclusivo para miembros Premium VIP.");
+        return;
+    }
+    if (usuario.puntos < costo) {
+        alert(`❌ Puntos insuficientes. Te faltan ${costo - usuario.puntos} puntos.`);
+        return;
+    }
+
+    // Restamos los puntos localmente para asegurar el canje
+    usuario.puntos -= costo;
+    localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+
+    alert("🎁 ¡Puntos canjeados en el sistema! Ahora se enviará la notificación automática por WhatsApp al Comité para que te entreguen el útil.");
+
+    const textoMensaje = encodeURIComponent(
+        `🎁 **¡SOLICITUD DE ENTREGA DE CANJE!** 🎁\n` +
+        `El alumno ha descontado sus puntos en la web.\n\n` +
+        `• Estudiante: ${usuario.nombre}\n` +
+        `• Aula: ${usuario.aula}\n` +
+        `• Producto solicitado: ${nombreProducto}\n` +
+        `• Puntos descontados: -${costo} pts.\n\n` +
+        `*Por favor, verificar y hacer la entrega en el próximo recreo.*`
+    );
+
+    window.open(`https://api.whatsapp.com/send?phone=${numeroComite}&text=${textoMensaje}`, '_blank');
+    actualizarPaneles();
+}
+
+function solicitarImpresionWhatsApp() {
+    const usuario = usuarios[logueadoIndex];
+    const numPages = parseInt(document.getElementById('printPages').value);
+
+    if (isNaN(numPages) || numPages < 3) return alert("⚠️ Mínimo 3 hojas.");
+    if (usuario.plan !== "PREMIUM" && usuario.impresionesUsadas >= 3) return alert("❌ Límite Estándar superado.");
+
+    usuario.impresionesUsadas += 1;
+    localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+
+    const textoMensaje = encodeURIComponent(`🖨️ **SOLICITUD DE IMPRESIÓN**\nAlumno: ${usuario.nombre} (${usuario.aula})\nPáginas: ${numPages}\nPlan: ${usuario.plan}`);
+    window.open(`https://api.whatsapp.com/send?phone=${numeroComite}&text=${textoMensaje}`, '_blank');
+    actualizarPaneles();
+}
+
+function enviarVoucherWhatsAppIniciado() {
+    const usuario = usuarios[logueadoIndex];
+    const textoMensaje = encodeURIComponent(`¡Hola Comité! Soy ${usuario.nombre} de ${usuario.aula}. Adjunto mi captura de Yape para activar Premium VIP 👑.`);
+    window.open(`https://api.whatsapp.com/send?phone=${numeroComite}&text=${textoMensaje}`, '_blank');
+}
+
+// PANEL DE ADMINISTRADOR MEJORADO
+function abrirPanelAdmin() {
+    if (prompt("🔐 Contraseña del Comité:") === "12345") {
+        document.getElementById('adminPanel').style.display = "block";
+        renderizarAdminTable();
+        window.scrollTo(0, document.body.scrollHeight);
+    } else {
+        alert("❌ Clave incorrecta.");
+    }
+}
+
+function cerrarPanelAdmin() { document.getElementById('adminPanel').style.display = "none"; }
+
+function renderizarAdminTable() {
+    const tbody = document.getElementById('adminTableBody');
+    if(usuarios.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">No hay alumnos aún.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = usuarios.map((u, i) => {
+        let txtPlan = u.plan === "PREMIUM" ? "👑 PREMIUM" : (u.plan === "PREMIUM_PENDIENTE" ? "⏳ Esperando Yape" : "👤 Estándar");
+        
+        return `
+            <tr>
+                <td style="text-align:left; font-weight:bold;">${u.nombre}</td>
+                <td>${u.aula}</td>
+                <td>${txtPlan}</td>
+                <td><strong>${u.puntos} pts</strong> / ${u.botellas} bot.</td>
+                <td>
+                    <button onclick="cambiarPlanAdmin(${i})" style="padding:4px; font-size:11px; margin-bottom:2px;">🔄 Cambiar Plan</button>
+                    <button onclick="sumarPuntosManual(${i})" style="padding:4px; font-size:11px; background:#28a745; color:white; border:none; border-radius:4px;">➕ Cargar Botellas</button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function cambiarPlanAdmin(index) {
+    const nuevo = prompt("Escribe el nuevo plan (ESTANDAR, PREMIUM o PREMIUM_PENDIENTE):", usuarios[index].plan);
+    if(nuevo) {
+        usuarios[index].plan = nuevo.toUpperCase();
+        localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+        renderizarAdminTable();
+        actualizarPaneles();
+    }
+}
+
+function sumarPuntosManual(index) {
+    const cant = parseInt(prompt("¿Cuántas botellas reales vas a aprobarle a este alumno según su foto de WhatsApp?"));
+    if(!isNaN(cant) && cant > 0) {
+        const mul = usuarios[index].plan === "PREMIUM" ? 20 : 10;
+        usuarios[index].botellas += cant;
+        usuarios[index].puntos += (cant * mul);
+        localStorage.setItem('jhh_final_usuarios', JSON.stringify(usuarios));
+        alert("✅ Puntos cargados con éxito.");
+        renderizarAdminTable();
+        actualizarPaneles();
+    }
+}
+
+function actualizarPaneles() {
+    const userBadge = document.getElementById('userBadge');
+    const sessionCard = document.getElementById('sessionCard');
+    const printStatusBox = document.getElementById('printStatusBox');
+    const uploadPrintSection = document.getElementById('uploadPrintSection');
+    const upgradePremiumCard = document.getElementById('upgradePremiumCard');
+
+    if (logueadoIndex !== null && usuarios[logueadoIndex]) {
+        const u = usuarios[logueadoIndex];
+        sessionCard.style.display = "none";
+        userBadge.style.display = "block";
+        uploadPrintSection.style.display = "block";
+        
+        if(u.plan === "PREMIUM") {
+            upgradePremiumCard.style.display = "none";
+            userBadge.className = "user-badge badge-premium";
+            userBadge.innerHTML = `<span>👑 VIP: <strong>${u.nombre}</strong> (${u.aula})</span> <button onclick="cerrarSesion()" style="width:auto; padding:5px; margin-left:15px; background:#c8102e; color:white; border:none; border-radius:5px;">Salir</button>`;
+            printStatusBox.innerHTML = `<strong>✨ Beneficio Activo:</strong> Impresiones <strong>ILIMITADAS</strong>.`;
+            document.getElementById('userPlanText').innerHTML = `<span style="color:#ffb300;">👑 Premium VIP</span>`;
+        } else if (u.plan === "PREMIUM_PENDIENTE") {
+            upgradePremiumCard.style.display = "none";
+            userBadge.className = "user-badge";
+            userBadge.innerHTML = `<span>⏳ Pendiente Yape: <strong>${u.nombre}</strong></span> <button onclick="cerrarSesion()" style="width:auto; padding:5px; margin-left:15px; background:#c8102e; color:white; border:none; border-radius:5px;">Salir</button>`;
+            printStatusBox.innerHTML = `En espera de validación de pago.`;
+            document.getElementById('userPlanText').innerText = "Esperando aprobación de Yape por el Comité";
+        } else {
+            upgradePremiumCard.style.display = "block";
+            userBadge.className = "user-badge";
+            userBadge.innerHTML = `<span>👤 Alumno: <strong>${u.nombre}</strong> (${u.aula})</span> <button onclick="cerrarSesion()" style="width:auto; padding:5px; margin-left:15px; background:#c8102e; color:white; border:none; border-radius:5px;">Salir</button>`;
+            printStatusBox.innerHTML = `Te quedan <strong>${3 - u.impresionesUsadas} de 3</strong> impresiones gratis.`;
+            document.getElementById('userPlanText').innerText = "Estándar (Gratuito)";
+        }
+
+        document.getElementById('recycleQty').disabled = false;
+        document.getElementById('recycleFile').disabled = false;
+        document.getElementById('btnRecycle').disabled = false;
+        
+        document.getElementById('userPoints').innerText = u.puntos;
+        document.getElementById('userBottles').innerText = u.botellas;
+    } else {
+        sessionCard.style.display = "block";
+        userBadge.style.display = "none";
+        uploadPrintSection.style.display = "none";
+        upgradePremiumCard.style.display = "none";
+        document.getElementById('recycleQty').disabled = true;
+        document.getElementById('recycleFile').disabled = true;
+        document.getElementById('btnRecycle').disabled = true;
+        document.getElementById('userPoints').innerText = "0";
+        document.getElementById('userBottles').innerText = "0";
+        document.getElementById('userPlanText').innerText = "Ninguna";
+    }
+    renderRankings();
+}
+
+function renderRankings() {
+    const listaEstudiantes = document.getElementById('rankingEstudiantes');
+    let alumnosConPuntos = [...usuarios].filter(u => u.puntos > 0).sort((a, b) => b.puntos - a.puntos);
+    listaEstudiantes.innerHTML = alumnosConPuntos.length === 0 ? "<li>Sin actividad.</li>" : alumnosConPuntos.slice(0, 5).map(u => `<li>${u.nombre} - <strong>${u.puntos} pts</strong></li>`).join('');
+
+    const listaAulas = document.getElementById('rankingAulas');
+    let resumenAulas = {"5° SÓCRATES":0,"5° TALES DE MILETO":0,"5° TOMÁS DE AQUINO":0,"5° FRIEDRICH NIETZSCHE":0,"5° NICOLÁS COPÉRNICO":0,"5° ARISTÓTELES":0};
+    usuarios.forEach(u => { if (resumenAulas[u.aula] !== undefined) resumenAulas[u.aula] += u.puntos; });
+    let ordenadas = Object.keys(resumenAulas).map(k => ({aula:k, pts:resumenAulas[k]})).filter(a => a.pts > 0).sort((a,b)=>b.pts-a.pts);
+    listaAulas.innerHTML = ordenadas.length === 0 ? "<li>Sin puntos.</li>" : ordenadas.map((a,i)=>`<li>${i+1}°: ${a.aula} (${a.pts} pts)</li>`).join('');
+}
+</script>
+</body>
+</html>
